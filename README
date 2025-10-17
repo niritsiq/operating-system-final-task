@@ -1,0 +1,56 @@
+# Modular Multithreaded String Analyzer Pipeline
+
+## 📘 Overview
+This project implements a **modular, multithreaded string analysis pipeline** written in **C** as part of the Operating Systems (EX04) assignment.  
+It dynamically loads plugins at runtime, processes input strings through a series of transformations, and demonstrates key OS concepts including:
+- Thread synchronization using custom monitors
+- Producer-consumer queues with bounded capacity
+- Dynamic plugin management using `dlopen` and `dlsym`
+- Graceful shutdown and resource cleanup
+
+---
+
+## 🧩 Architecture
+
+### Core Components
+| Component | Description |
+|------------|-------------|
+| **main.c** | Entry point. Dynamically loads plugins, builds the pipeline, and manages execution. |
+| **monitor.c** | Implements a custom condition variable abstraction using mutexes and a ticket-based mechanism. |
+| **consumer_producer.c** | Thread-safe bounded queue for inter-plugin communication. |
+| **plugin_sdk.h** | Defines the standard plugin interface used for dynamic loading. |
+| **build.sh** | Automated build script for compiling the analyzer and all plugins. |
+| **test.sh** | Test runner script that validates pipeline correctness and synchronization. |
+
+### Plugin Examples
+| Plugin | Function |
+|---------|-----------|
+| `logger.so` | Logs processed strings with plugin name prefix. |
+| `uppercaser.so` | Converts input text to uppercase. |
+| `flipper.so` | Reverses characters in each word. |
+| `rotator.so` | Rotates characters cyclically (e.g., A→B, B→C). |
+| `typewriter.so` | Simulates delayed character-by-character output. |
+| `expander.so` | Expands whitespace or special characters. |
+| `doubler.so` | Duplicates each character in the input string. |
+
+---
+
+## ⚙️ Build Instructions
+
+### Requirements
+- **OS:** Ubuntu 24.04 / macOS
+- **Compiler:** GCC 13+
+- **Allowed Libraries:** `pthread`, `dl`
+- **POSIX Compliance Flags:**  
+  `-D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L`
+
+### Build and Run
+```bash
+# Make sure build.sh is executable
+chmod +x build.sh test.sh
+
+# Build all components
+./build.sh
+
+# Run the analyzer
+echo -e "hello\n<END>" | ./analyzer 3 uppercaser logger

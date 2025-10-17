@@ -1,0 +1,65 @@
+# === Build Artifacts ===
+*.o
+*.so
+*.a
+*.out
+*.dylib
+*.exe
+
+# === Binaries ===
+/analyzer
+/output/
+/bin/
+/build/
+/dist/
+
+# === Temporary / Cache Files ===
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+.cache/
+*.bak
+
+# === Test and Intermediate Files ===
+/test/
+/tests/
+/tmp/
+/.cp_tmp/
+/__pycache__/
+
+# === Generated Scripts or Reports ===
+*.gcda
+*.gcno
+*.gcov
+
+# === IDE / Editor Files ===
+.vscode/
+.idea/
+*.code-workspace
+*.user
+*.workspace
+*.sublime-project
+*.sublime-workspace
+
+# === OS Files ===
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# === Archive Files ===
+*.zip
+*.tar
+*.gz
+*.bz2
+*.7z
+
+# === Custom Project Artifacts ===
+# Ignore build logs, compiled plugins, and test runners
+/plugins/*.so
+/plugins/*.dylib
+/plugins/*.o
+/plugins/*_test
+/plugins/build/
